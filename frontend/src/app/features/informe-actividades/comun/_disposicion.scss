@@ -1,0 +1,32 @@
+// Distribución común del editor y de la revisión (INFCSS v3: .eg2, .sh, .pager, .lockb), solo dentro de .inf-mod.
+// La sección es el contenedor «sec» de las consultas @container de sus campos.
+@mixin disposicion {
+  .inf-mod {
+    .hd p .ti { font-size: 16px; vertical-align: -2px; }
+    .lockb { background: var(--ps); color: var(--pon); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
+    .eg2 { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; margin-bottom: 12px; }
+    .eg2 > section.xc { container-type: inline-size; container-name: sec; margin: 0; }
+    .lat { display: flex; flex-direction: column; gap: 16px; min-width: 0;
+      > .xc { margin: 0; } }
+    .idx { padding: 12px; }
+    .sh { display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+      .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--ps); color: var(--p); display: grid; place-items: center; }
+      h2 { font-size: 18px; margin: 0; } }
+    .pager { display: flex; justify-content: space-between; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap;
+      .nxt { flex-direction: row-reverse; } }
+  }
+  @container (max-width: 1060px) {
+    .inf-mod .eg2 { grid-template-columns: 1fr; }
+    .inf-mod .lat { order: -1; }
+  }
+  @container sec (min-width: 600px) {
+    .inf-mod .gr.r2, .inf-mod .g2 { grid-template-columns: 1fr 1fr; }
+    .inf-mod .gr.r3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @container sec (min-width: 901px) {
+    .inf-mod .r4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media print {
+    .inf-mod .pager, .inf-mod .crumb { display: none !important; }
+  }
+}

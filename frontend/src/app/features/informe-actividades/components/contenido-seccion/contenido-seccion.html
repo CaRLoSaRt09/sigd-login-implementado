@@ -1,0 +1,25 @@
+@let c = contenido();
+@if (c.tipo === 'sin_actividad') {
+  <p class="sa">Sin actividad que reportar (S/A).</p>
+} @else if (c.tipo === 'pendiente') {
+  <p class="sa pend">Sección pendiente de captura.</p>
+} @else {
+  @for (b of c.bloques; track b.titulo) {
+    <div class="pvb">
+      <h5>{{ b.titulo }}</h5>
+      <div class="tw">
+        <table class="pvt">
+          <thead><tr>@for (col of b.columnas; track $index) { <th>{{ col[0] }}</th> }</tr></thead>
+          <tbody>
+            @for (f of b.filas; track $index) {
+              <tr [class.bad]="f.mal">@for (v of f.celdas; track $index) { <td>{{ v }}</td> }</tr>
+              @if (f.nota) { <tr class="nt2" [class.bad]="f.mal"><td [attr.colspan]="b.columnas.length">{{ f.nota }}</td></tr> }
+            } @empty {
+              <tr><td [attr.colspan]="b.columnas.length" class="mut">Sin registros.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+}

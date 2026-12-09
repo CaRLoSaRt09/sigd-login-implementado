@@ -1,0 +1,86 @@
+@if (cargando()) {
+  <p class="mut">Cargando tu informe…</p>
+} @else if (informe(); as inf) {
+  <button type="button" class="crumb" (click)="volver()"><i class="ti ti-arrow-left" aria-hidden="true"></i>Volver al panel</button>
+  <div class="hd">
+    <div>
+      <h1>Informe {{ inf.periodo.clave }} <sigd-inf-estado-pill [estado]="inf.estado" /></h1>
+      <p><i class="ti ti-clock" aria-hidden="true"></i> Última modificación: {{ modificado() }}</p>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn" (click)="descargarPdf()"><i class="ti ti-download" aria-hidden="true"></i>Descargar PDF</button>
+      <button type="button" class="btn" (click)="vistaPrevia()"><i class="ti ti-eye" aria-hidden="true"></i>Vista previa</button>
+      <button type="button" class="btn tonal" [disabled]="bloqueado()" (click)="guardarBorrador()"><i class="ti ti-device-floppy" aria-hidden="true"></i>Guardar borrador</button>
+      <button type="button" class="btn primary" [disabled]="bloqueado()" (click)="enviar()"><i class="ti ti-send" aria-hidden="true"></i>Enviar a revisión</button>
+    </div>
+  </div>
+
+  <div class="prog">
+    <b>Progreso general: <span class="gt">{{ porcentaje() }}%</span></b>
+    <span class="mut">({{ hechas() }} de 9 secciones completas)</span>
+    <div class="bar" role="progressbar" [attr.aria-valuenow]="porcentaje()" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso del informe">
+      <i [style.width.%]="porcentaje()"></i>
+    </div>
+  </div>
+
+  @if (bloqueado()) {
+    <div class="lockb"><i class="ti ti-info-circle" aria-hidden="true"></i>El informe está {{ inf.estado === 'APROBADO' ? 'aprobado' : 'en revisión' }}; la edición está bloqueada.</div>
+  }
+
+  <div class="eg2">
+    <section class="xc" aria-labelledby="inf-sec-titulo">
+      <fieldset [disabled]="bloqueado()">
+        <div class="sh">
+          <span class="ic"><i class="ti ti-{{ seccion().icono }}" aria-hidden="true"></i></span>
+          <div><h2 id="inf-sec-titulo">{{ actual() }}. {{ seccion().nombre }}</h2><small class="mut">Sección {{ posicion() }} de 9 · {{ etiqueta() }}</small></div>
+        </div>
+
+        @switch (actual()) {
+          @case ('A') {
+            <sigd-inf-seccion-docencia [docencia]="docencia()" [datos]="inf.datos_generales" [periodo]="inf.periodo" [pestana]="pestana()"
+                                       (cambio)="cambioDocencia($event)" (pestanaCambio)="cambioPestana($event)" />
+          }
+          @case ('B') {
+            @if (rubro(); as r) {
+              <sigd-inf-seccion-investigacion [actividades]="r.actividades" [registros]="registrosDe()" [proyectos]="proyectos()" [evidencias]="inf.evidencias"
+                                              [pestana]="pestana()" (cambio)="cambioB($event)" (pestanaCambio)="cambioPestana($event)"
+                                              (agregarProyecto)="agregarProyecto($event)" (agregarArticulo)="agregarArticulo($event)" />
+            }
+          }
+          @default {
+            @if (rubro(); as r) {
+              <sigd-inf-seccion-registros [rubro]="r" [registros]="registrosDe()" [evidencias]="inf.evidencias" [pestana]="pestana()"
+                                          (cambio)="cambioRegistros(r.clave, $event)" (pestanaCambio)="cambioPestana($event)" />
+            }
+          }
+        }
+
+        <div class="acts2">
+          <button type="button" class="btn tonal" (click)="guardarSeccion()"><i class="ti ti-device-floppy" aria-hidden="true"></i>Guardar sección</button>
+          <button type="button" class="btn warnb" (click)="sinActividad()"><i class="ti ti-ban" aria-hidden="true"></i>Marcar como sin actividad</button>
+        </div>
+      </fieldset>
+    </section>
+
+    <aside class="lat">
+      <div class="xc idx"><sigd-inf-indice-secciones [informe]="vista()!" [actual]="actual()" (elegir)="irA($event)" /></div>
+      <section class="xc ob" aria-label="Observaciones de Jefatura">
+        <sigd-inf-observaciones-laterales [observaciones]="pendientes()" [actual]="actual()" [bloqueado]="bloqueado()" (ir)="irA($event)" (atender)="atender()" />
+      </section>
+    </aside>
+  </div>
+
+  <div class="pager">
+    @if (pager().anterior; as a) {
+      <button type="button" class="btn" (click)="irA(a.clave)"><i class="ti ti-chevron-left" aria-hidden="true"></i>Anterior: {{ a.texto }}</button>
+    } @else { <span></span> }
+    @if (pager().siguiente; as s) {
+      <button type="button" class="btn nxt" (click)="irA(s.clave)"><i class="ti ti-chevron-right" aria-hidden="true"></i>Siguiente: {{ s.texto }}</button>
+    } @else { <span></span> }
+  </div>
+} @else {
+  <div class="hd">
+    <div><h1>Mi informe</h1><p>No tienes un informe del periodo {{ periodoActivo() }}.</p></div>
+    <div class="acts"><button type="button" class="btn primary" (click)="nuevo()"><i class="ti ti-circle-plus" aria-hidden="true"></i>Nuevo informe</button></div>
+  </div>
+}

@@ -1,0 +1,21 @@
+<div class="box">
+  <h4>{{ actividad().nombre }} @if (registros().length) { <span class="cnt">{{ registros().length }}</span> }</h4>
+  @for (r of registros(); track $index; let i = $index) {
+    <div class="rec">
+      <div class="recg">
+        @for (c of actividad().campos; track c.id) {
+          <sigd-inf-campo [campo]="c" [valor]="r.valores[c.clave] ?? null" (cambio)="escribir(i, c.clave, $event)" />
+        }
+      </div>
+      <div class="reca">
+        <button type="button" class="btn sm outlined evb" (click)="adjuntar()">
+          <i class="ti ti-upload" aria-hidden="true"></i><span>{{ evidenciaDe(r) ?? 'Adjuntar evidencia (PDF)' }}</span>
+        </button>
+        <button type="button" class="btn sm danger" (click)="quitar(i)"><i class="ti ti-trash" aria-hidden="true"></i>Quitar</button>
+      </div>
+    </div>
+  } @empty {
+    <p class="mut vacio">Sin registros.</p>
+  }
+  <button type="button" class="btn tonal sm" (click)="agregar()"><i class="ti ti-plus" aria-hidden="true"></i>Agregar registro</button>
+</div>

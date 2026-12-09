@@ -1,0 +1,16 @@
+// Observaciones de Jefatura en columna lateral (INFCSS v3: .ob, .obl2, .otag). El fondo ámbar lo pone la tarjeta .ob de la página.
+:host { display: block; }
+.ic { width: 36px; height: 36px; border-radius: 10px; background: #fff; color: var(--warn); display: grid; place-items: center; }
+h3 { display: flex; align-items: center; gap: 8px; font-size: 12.5px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--warn); margin: 8px 0;
+  em { font-style: normal; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: var(--warn); color: #fff; font-size: 12px; letter-spacing: 0; display: inline-grid; place-items: center; } }
+.obl2 { list-style: none; padding: 0; margin: 4px 0 14px; display: flex; flex-direction: column; gap: 8px;
+  li { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; background: rgba(255, 255, 255, .55); border: 1px solid transparent;
+    border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: var(--ink); }
+  li.cur { background: #fff; border-color: #E9D4A8; box-shadow: inset 3px 0 0 var(--warn); } }
+.otag { display: inline-flex; align-items: center; min-height: 24px; border: 1px solid #E9D4A8; background: #fff; color: var(--warn); border-radius: 12px;
+  padding: 0 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: inherit; }
+button.otag:hover { background: var(--warn-bg); }
+span.otag { cursor: default; }
+.btn { width: 100%; white-space: normal; margin-top: 4px; justify-content: center; }
+.mut { margin: 0; }
+.hlp { font-size: 13px; color: var(--muted); margin: 6px 0 0; }

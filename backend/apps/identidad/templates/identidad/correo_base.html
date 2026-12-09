@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>{{ titulo }}</title>
+  </head>
+  {# Propuesta D (Material 3): tarjeta tonal con el ícono del sobre (desde el 2026-12-08, en lugar del escudo). #}
+  {# Tablas y estilos en línea para Gmail y Outlook; sin imágenes. #}
+  <body style="margin:0;padding:0;background-color:#E9EFF2;font-family:Inter,Roboto,Arial,Helvetica,sans-serif;color:#22313B;-webkit-font-smoothing:antialiased;">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">{% block preencabezado %}{% endblock %}</div>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#E9EFF2;">
+      <tr>
+        <td align="center" style="padding:32px 12px;">
+          <table role="presentation" width="560" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:560px;background-color:#FFFFFF;border-radius:24px;">
+            <tr>
+              <td style="padding:28px 32px 0;">
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>
+                  <td width="48" height="48" align="center" valign="middle" style="width:48px;height:48px;border-radius:14px;background-color:#E8F1F8;color:#285C76;font-size:26px;line-height:48px;font-weight:700;">✉</td>
+                  <td width="14" style="width:14px;font-size:0;">&nbsp;</td>
+                  <td valign="middle" style="border-left:1px solid #E0E7EA;padding-left:14px;">
+                    <div style="font-size:20px;line-height:24px;font-weight:700;letter-spacing:1px;color:#183E56;">SIGD</div>
+                    <div style="font-size:12px;line-height:17px;color:#62737E;">Universidad del Istmo</div>
+                  </td>
+                </tr></table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:18px 32px 0;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
+                  <td width="33.33%" height="3" style="height:3px;background-color:#183E56;font-size:0;line-height:0;">&nbsp;</td>
+                  <td width="33.33%" height="3" style="height:3px;background-color:#285C76;font-size:0;line-height:0;">&nbsp;</td>
+                  <td width="33.33%" height="3" style="height:3px;background-color:#5E9A86;font-size:0;line-height:0;">&nbsp;</td>
+                </tr></table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px 32px 8px;">
+                <div style="margin:0 0 6px;font-size:13px;line-height:18px;font-weight:600;color:#3F7F69;">{% block etiqueta %}{% endblock %}</div>
+                <h1 style="margin:0 0 10px;font-size:26px;line-height:32px;font-weight:600;color:#183E56;">{{ titulo }}</h1>
+                {% block contenido %}{% endblock %}
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:8px 32px 28px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #E0E7EA;">
+                  <tr><td style="padding-top:16px;font-size:13px;line-height:20px;color:#62737E;">{% block nota %}{% endblock %}</td></tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+          <div style="padding:16px 8px 0;font-family:Inter,Roboto,Arial,Helvetica,sans-serif;font-size:12px;line-height:17px;color:#62737E;">SIGD · Sistema Integral de Gestión Docente · Universidad del Istmo<br />Mensaje automático. No respondas a este correo.</div>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

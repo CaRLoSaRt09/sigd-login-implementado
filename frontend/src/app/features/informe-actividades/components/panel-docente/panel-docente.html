@@ -1,0 +1,55 @@
+<sigd-encabezado-pagina titulo="Panel de control" [subtitulo]="'Docente · ' + nombre()">
+  @if (activo()) {
+    <button type="button" class="btn" (click)="descargarPdf()"><i class="ti ti-download" aria-hidden="true"></i>Descargar PDF</button>
+  }
+  <button type="button" class="btn primary" (click)="nuevo()"><i class="ti ti-circle-plus" aria-hidden="true"></i>Nuevo informe</button>
+</sigd-encabezado-pagina>
+
+@if (panel(); as p) {
+  <div class="tiles">
+    <div class="tile"><span class="ic"><i class="ti ti-calendar-event" aria-hidden="true"></i></span><div><b>{{ p.periodo_activo.clave }}</b><small>Periodo activo</small></div></div>
+    <div class="tile"><span class="ic"><i class="ti ti-clock" aria-hidden="true"></i></span><div><b>{{ fecha(p.periodo_activo.fecha_limite) }}</b><small>Fecha límite</small></div></div>
+    <div class="tile"><span class="ic"><i class="ti ti-file-description" aria-hidden="true"></i></span><div><b>{{ estadoActual() }}</b><small>Estado de tu informe actual</small></div></div>
+  </div>
+
+  <div class="xc" id="tbl">
+    <h2><i class="ti ti-list" aria-hidden="true"></i>Mis informes</h2>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Periodo</th><th>Estado</th><th>Envío</th><th>Aprobación</th><th class="r">Acciones</th></tr></thead>
+        <tbody>
+          @for (r of p.informes; track r.id) {
+            <tr>
+              <td><b>{{ r.periodo_clave }}</b></td>
+              <td><sigd-inf-estado-pill [estado]="r.estado" /></td>
+              <td>{{ fecha(r.enviado_en) }}</td>
+              <td>{{ fecha(r.aprobado_en) }}</td>
+              <td class="r">
+                @for (a of acciones(r); track a) {
+                  @switch (a) {
+                    @case ('editar') { <button type="button" class="btn sm" (click)="editar()"><i class="ti ti-pencil" aria-hidden="true"></i>Editar</button> }
+                    @case ('editar-cerrado') { <button type="button" class="btn sm" (click)="editarCerrado()"><i class="ti ti-pencil" aria-hidden="true"></i>Editar</button> }
+                    @case ('eliminar') { <button type="button" class="btn sm danger" (click)="eliminar(r)"><i class="ti ti-trash" aria-hidden="true"></i>Eliminar</button> }
+                    @case ('consultar') { <button type="button" class="btn sm" (click)="consultar(r)"><i class="ti ti-eye" aria-hidden="true"></i>Consultar</button> }
+                  }
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="mut">Aún no tienes informes. Usa «Nuevo informe» para crear el de {{ p.periodo_activo.clave }}.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="xc al">
+    <span class="ic"><i class="ti ti-bell" aria-hidden="true"></i></span>
+    <div class="al-txt">
+      <h2>Alertas</h2>
+      <ul>
+        @for (a of alertas(); track a) { <li>{{ a }}</li> } @empty { <li>No tienes alertas pendientes.</li> }
+      </ul>
+    </div>
+  </div>
+}

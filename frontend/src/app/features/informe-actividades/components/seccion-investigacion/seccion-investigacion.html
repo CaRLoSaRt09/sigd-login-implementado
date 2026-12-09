@@ -1,0 +1,114 @@
+<sigd-inf-pestanas seccion="B" [apartados]="apartados()" [activa]="activa()" (elegir)="pestanaCambio.emit($event)">
+  @switch (activa()) {
+    @case (0) {
+      @let p = proyecto();
+      <div class="box">
+        <h4>Proyectos <small class="mut">(puedes agregar varios)</small></h4>
+        <div class="gr r2">
+          <label class="fl">Nombre del proyecto<input [value]="texto(p, 'nombre')" (input)="escribirProyecto('nombre', $event)" /></label>
+          <label class="fl">Clave del proyecto / oficio de autorización<input [value]="texto(p, 'clave')" (input)="escribirProyecto('clave', $event)" /></label>
+        </div>
+        <div class="gr r2 sep">
+          <div>
+            <span class="lbl">Financiamiento</span>
+            @for (c of financiamiento; track c[0]) {
+              <label class="ck"><input type="checkbox" [checked]="p[c[0]] === true" (change)="escribirProyecto(c[0], $event)" />{{ c[1] }}</label>
+            }
+            <label class="fl sub">Otro (especifique)<input [value]="texto(p, 'financiamiento_otro_especifique')" (input)="escribirProyecto('financiamiento_otro_especifique', $event)" /></label>
+          </div>
+          <div>
+            <span class="lbl">Participación</span>
+            @for (c of participacion; track c[0]) {
+              <label class="ck"><input type="checkbox" [checked]="p[c[0]] === true" (change)="escribirProyecto(c[0], $event)" />{{ c[1] }}</label>
+            }
+            <label class="fl sub">Vigencia del proyecto
+              <span class="dr">
+                <input type="date" aria-label="Inicio de vigencia" [value]="texto(p, 'inicio')" (input)="escribirProyecto('inicio', $event)" />al
+                <input type="date" aria-label="Fin de vigencia" [value]="texto(p, 'fin')" (input)="escribirProyecto('fin', $event)" />
+              </span>
+            </label>
+          </div>
+        </div>
+        <div class="gr r2 sep">
+          <label class="fl">Colaboradores del proyecto<input [value]="texto(p, 'colaboradores')" (input)="escribirProyecto('colaboradores', $event)" /></label>
+          <label class="fl">Productos esperados<input [value]="texto(p, 'productos')" (input)="escribirProyecto('productos', $event)" /></label>
+        </div>
+        <label class="fl sep">Breve descripción del proyecto<textarea rows="2" [value]="texto(p, 'descripcion')" (input)="escribirProyecto('descripcion', $event)"></textarea></label>
+        <div class="rowa"><button type="button" class="btn outlined sm" (click)="agregarElProyecto()"><i class="ti ti-plus" aria-hidden="true"></i>Agregar proyecto</button></div>
+        @if (proyectos().length) {
+          <ul class="arts">
+            @for (x of proyectos(); track x.id) {
+              <li>
+                <span><b>{{ x.nombre }}</b>@if (x.clave) { · {{ x.clave }} }@if (x.inicio) { · {{ fecha(x.inicio) }} al {{ fecha(x.fin) }} }</span>
+                <button type="button" class="btn sm danger" (click)="quitarProyecto(x)"><i class="ti ti-trash" aria-hidden="true"></i>Quitar</button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+    @case (1) {
+      @let a = articulo();
+      <div class="box blue">
+        <h4><i class="ti ti-file-description" aria-hidden="true"></i> Artículos <small class="mut">(solo los publicados durante el semestre)</small></h4>
+        <div class="gr r3">
+          <label class="fl">Nombre del artículo<input [value]="texto(a, 'nombre')" (input)="escribirArticulo('nombre', $event)" /></label>
+          <label class="fl">Nombre de la revista<input [value]="texto(a, 'revista')" (input)="escribirArticulo('revista', $event)" /></label>
+          <label class="fl">Autores<input [value]="texto(a, 'autores')" (input)="escribirArticulo('autores', $event)" /></label>
+        </div>
+        <div class="gr r3 sep">
+          @for (g of casillasArticulo; track g[0]) {
+            <div>
+              <span class="lbl">{{ g[0] }}</span>
+              @for (c of g[1]; track c[0]) {
+                <label class="ck"><input type="checkbox" [checked]="a[c[0]] === true" (change)="escribirArticulo(c[0], $event)" />{{ c[1] }}</label>
+              }
+            </div>
+          }
+        </div>
+        <div class="gr r4 sep">
+          <label class="fl">Fecha de publicación<input type="date" [value]="texto(a, 'fecha_publicacion')" (input)="escribirArticulo('fecha_publicacion', $event)" /></label>
+          <label class="fl">Número<input [value]="texto(a, 'numero')" (input)="escribirArticulo('numero', $event)" /></label>
+          <label class="fl">Volumen<input [value]="texto(a, 'volumen')" (input)="escribirArticulo('volumen', $event)" /></label>
+          <label class="fl">Tiraje<input [value]="texto(a, 'tiraje')" (input)="escribirArticulo('tiraje', $event)" /></label>
+        </div>
+        <div class="gr r3 sep">
+          <label class="fl">ISSN<input [value]="texto(a, 'issn')" (input)="escribirArticulo('issn', $event)" /></label>
+          <div>
+            <span class="lbl">Índice</span>
+            @for (c of indiceArticulo; track c[0]) {
+              <label class="ck"><input type="checkbox" [checked]="a[c[0]] === true" (change)="escribirArticulo(c[0], $event)" />{{ c[1] }}</label>
+            }
+          </div>
+          <label class="fl">Otro índice (especifique)<input [value]="texto(a, 'otro_indice')" (input)="escribirArticulo('otro_indice', $event)" /></label>
+        </div>
+        <label class="fl sep">URL / DOI<input type="url" [value]="texto(a, 'url_doi')" (input)="escribirArticulo('url_doi', $event)" /></label>
+        <div class="evrow">
+          <div class="evcol">
+            <span class="lbl">Evidencia (PDF, hasta 5 MB)</span>
+            <div class="fb">
+              <button type="button" class="btn sm outlined" (click)="adjuntar()"><i class="ti ti-upload" aria-hidden="true"></i>Seleccionar archivo</button>
+              <span>Ningún archivo seleccionado</span>
+            </div>
+          </div>
+          <button type="button" class="btn outlined sm" (click)="agregarElArticulo()"><i class="ti ti-plus" aria-hidden="true"></i>Agregar artículo</button>
+        </div>
+        @if (articulos().length) {
+          <ul class="arts">
+            @for (r of articulos(); track $index) {
+              <li>
+                <span><b>{{ r.valores['nombre'] }}</b> – {{ r.valores['revista'] }}@if (evidenciaDe(r); as ev) { · {{ ev }} }</span>
+                <button type="button" class="btn sm danger" (click)="quitarArticulo(r)"><i class="ti ti-trash" aria-hidden="true"></i>Quitar</button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+    @default {
+      @if (grupo(); as g) {
+        <sigd-inf-grupo-actividades seccion="B" [actividad]="g" [registros]="deActividad(g.id)" [evidencias]="evidencias()" (cambio)="cambioGrupo(g.id, $event)" />
+      }
+    }
+  }
+</sigd-inf-pestanas>

@@ -1,0 +1,29 @@
+<sigd-marco-acceso>
+  <h1 class="pt">Bienvenido<br />a tu espacio.</h1>
+  <p class="desc">Ingresa con tu cuenta institucional.</p>
+  @if (avisoExito()) {
+    <div class="notice ok" role="status"><i class="ti ti-circle-check" aria-hidden="true"></i><div><strong>Tu contraseña se actualizó.</strong> Inicia sesión con la nueva.</div></div>
+  }
+  <form id="lf" novalidate [formGroup]="form" (ngSubmit)="entrar()">
+    <div class="fld">
+      <label class="fl" for="correo">Correo institucional</label>
+      <div class="fw"><i class="ti ti-user" aria-hidden="true"></i><input class="fc" id="correo" type="email" formControlName="correo" [class.bad]="!!errorCorreo()" [attr.aria-invalid]="!!errorCorreo()" [attr.aria-describedby]="errorCorreo() ? 'correo-error' : null" autocomplete="username" spellcheck="false" autocapitalize="off" placeholder="nombre@unistmo.edu.mx" /></div>
+      @if (errorCorreo()) { <span class="fe" id="correo-error"><i class="ti ti-alert-circle" aria-hidden="true"></i> {{ errorCorreo() }}</span> }
+    </div>
+    <div class="fld">
+      <label class="fl" for="pw">Contraseña</label>
+      <div class="fw pw"><i class="ti ti-lock" aria-hidden="true"></i><input class="fc" id="pw" formControlName="password" [class.bad]="falta('password')" [attr.aria-invalid]="falta('password')" [attr.aria-describedby]="falta('password') ? 'pw-error' : null" [type]="verClave() ? 'text' : 'password'" autocomplete="current-password" placeholder="Contraseña" /><button type="button" id="eye" (click)="verClave.set(!verClave())" [attr.aria-pressed]="verClave()" [attr.aria-label]="verClave() ? 'Ocultar contraseña' : 'Mostrar contraseña'" [title]="verClave() ? 'Ocultar contraseña' : 'Mostrar contraseña'"><i class="ti" [class.ti-eye]="!verClave()" [class.ti-eye-off]="verClave()" aria-hidden="true"></i></button></div>
+      @if (falta('password')) { <span class="fe" id="pw-error"><i class="ti ti-alert-circle" aria-hidden="true"></i> Escribe tu contraseña.</span> }
+    </div>
+    @if (error()) {
+      <div class="notice" id="err" role="alert"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><strong>{{ error() }}</strong> Revisa los datos e intenta de nuevo.</div></div>
+    }
+    <button class="btn primary lg-btn" type="submit" [disabled]="enviando()">
+      @if (enviando()) { Entrando… } @else { Entrar a mi espacio <i class="ti ti-arrow-right" aria-hidden="true"></i> }
+    </button>
+  </form>
+  <nav class="enlaces-acceso" aria-label="Otras opciones de acceso">
+    <a routerLink="/acceso/activar">Activar mi cuenta</a>
+    <a routerLink="/acceso/recuperar">¿Olvidaste tu contraseña?</a>
+  </nav>
+</sigd-marco-acceso>

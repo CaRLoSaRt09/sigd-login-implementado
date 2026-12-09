@@ -1,0 +1,18 @@
+<sigd-marco-acceso>
+  <h1 class="pt">Recupera<br />tu acceso.</h1>
+  <p class="desc">Escribe tu correo institucional. Si está registrado, te enviaremos un código para crear una contraseña nueva.</p>
+  <form id="lf" novalidate [formGroup]="form" (ngSubmit)="enviar()">
+    <div class="fld">
+      <label class="fl" for="correo">Correo institucional</label>
+      <div class="fw"><i class="ti ti-mail" aria-hidden="true"></i><input class="fc" id="correo" type="email" formControlName="correo" [class.bad]="!!errorCorreo()" [attr.aria-invalid]="!!errorCorreo()" [attr.aria-describedby]="errorCorreo() ? 'correo-error' : null" autocomplete="email" spellcheck="false" autocapitalize="off" placeholder="nombre@unistmo.example" /></div>
+      @if (errorCorreo()) { <span class="fe" id="correo-error"><i class="ti ti-alert-circle" aria-hidden="true"></i> {{ errorCorreo() }}</span> }
+    </div>
+    @if (error()) {
+      <div class="notice" role="alert"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><strong>{{ error() }}</strong></div></div>
+    }
+    <button class="btn primary lg-btn" type="submit" [disabled]="enviando()">
+      @if (enviando()) { Enviando… } @else { Enviar código <i class="ti ti-arrow-right" aria-hidden="true"></i> }
+    </button>
+  </form>
+  <a class="btn volver" routerLink="/acceso"><i class="ti ti-arrow-left" aria-hidden="true"></i> Volver a iniciar sesión</a>
+</sigd-marco-acceso>

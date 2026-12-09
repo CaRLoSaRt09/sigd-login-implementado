@@ -1,0 +1,19 @@
+{
+  "name": "sigd-sistema",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "demo": "node --env-file-if-exists=.env src/demo.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:provider": "node --test test/provider.test.mjs"
+  },
+  "optionalDependencies": {
+    "pg": "^8.16.3",
+    "firebase-admin": "^13.6.0"
+  }
+}

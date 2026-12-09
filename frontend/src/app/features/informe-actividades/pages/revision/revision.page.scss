@@ -1,0 +1,21 @@
+// Revisión de Jefatura (INFCSS v3: .obx, .obf, .rol) más campos y distribución comunes.
+// Sin encapsulación: todo queda bajo .inf-mod.
+@use '../../comun/campos' as *;
+@use '../../comun/disposicion' as *;
+
+@include campos;
+@include disposicion;
+
+.inf-mod {
+  .obx { background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    .intro { margin: -4px 0 10px; }
+    .vacio { margin: 10px 0 0; } }
+  .obf { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 10px; align-items: end;
+    textarea { min-height: 40px; margin-top: 6px; } }
+  .rol { list-style: none; padding: 0; margin: 12px 0 0;
+    li { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 6px 6px 6px 10px; margin-top: 6px; font-size: 14px; }
+    li span:nth-child(2) { flex: 1; } }
+}
+@container (max-width: 1060px) {
+  .inf-mod .obf { grid-template-columns: 1fr; }
+}

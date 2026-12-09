@@ -1,0 +1,19 @@
+{% extends "identidad/correo_base.html" %}
+{% block preencabezado %}{{ preencabezado }} Código válido durante {{ minutos }} minutos.{% endblock %}
+{% block etiqueta %}Verificación{% endblock %}
+{% block contenido %}
+                <p style="margin:0 0 20px;font-size:16px;line-height:24px;color:#52636E;">
+                  Hola{% if nombre %}, {{ nombre }}{% endif %}. {{ instruccion }}
+                </p>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F1F6F8;border-radius:16px;">
+                  <tr><td align="center" style="padding:20px 12px 18px;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" aria-label="Código {{ codigo }}"><tr>
+                      {% for digito in codigo %}{% if not forloop.first %}<td width="6" style="width:6px;font-size:0;">&nbsp;</td>{% endif %}<td width="40" height="50" align="center" valign="middle" style="width:40px;height:50px;background-color:#FFFFFF;border-radius:12px;font-size:26px;line-height:50px;font-weight:600;color:#183E56;font-variant-numeric:tabular-nums;">{{ digito }}</td>{% endfor %}
+                    </tr></table>
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-top:14px;"><tr>
+                      <td style="border:1px solid #C9D6DD;border-radius:8px;padding:5px 12px;font-size:13px;line-height:18px;color:#285C76;">Vence en {{ minutos }} minutos · un solo uso</td>
+                    </tr></table>
+                  </td></tr>
+                </table>
+{% endblock %}
+{% block nota %}Nadie del SIGD te pedirá este código. Si no lo pediste, ignora este correo.{% endblock %}

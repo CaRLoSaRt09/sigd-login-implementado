@@ -1,0 +1,16 @@
+// Editor del Informe (INFCSS v3: .prog, .bar, .ob, pestañas) más campos y distribución comunes para sus hijos.
+// Sin encapsulación: todo queda bajo .inf-mod.
+@use '../../comun/campos' as *;
+@use '../../comun/disposicion' as *;
+
+@include campos;
+@include disposicion;
+
+.inf-mod {
+  .prog { display: flex; align-items: center; gap: 12px; margin: -4px 0 14px; flex-wrap: wrap;
+    .bar { width: 260px; max-width: 100%; } }
+  .bar { height: 8px; border-radius: 4px; background: var(--panel); overflow: hidden;
+    i { display: block; height: 100%; background: var(--p); border-radius: 4px; transition: width .3s; } }
+  .ob { background: var(--warn-bg); border-color: #EBD8AE; padding: 20px; }
+  .tpanel > * > .box, .tpanel > .box { border-top-left-radius: 0; border-top-right-radius: 0; margin-bottom: 0; min-height: 180px; }
+}

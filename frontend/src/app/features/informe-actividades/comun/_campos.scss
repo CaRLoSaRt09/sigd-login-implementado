@@ -1,0 +1,31 @@
+// Cajas y campos de formulario del Informe (INFCSS), solo dentro de .inf-mod.
+// Lo incluyen, sin encapsulación, las pantallas que capturan o revisan: así no pesa en la hoja base.
+@mixin campos {
+  .inf-mod {
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .box { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px;
+    h4 { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+      .cnt { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: var(--ps); color: var(--pon); font-size: 12px; } }
+    &.blue { background: #F7FAFC; border-color: #D6E3EC; } }
+  input:not([type=checkbox]):not([type=file]), textarea { width: 100%; min-height: 40px; border: 1px solid #7F919C; border-radius: 8px; padding: 9px 12px;
+    font: inherit; font-size: 14px; background: #fff; color: var(--ink); }
+  textarea { resize: vertical; }
+  input:focus, textarea:focus, select.fc:focus { outline: 2px solid var(--p); outline-offset: -1px; border-color: var(--p); }
+  input.bad, textarea.bad { border-color: var(--err); background: #FFF8F9; }
+  input:disabled, textarea:disabled, select:disabled { background: #F1F4F6; border-color: var(--line); }
+  input::placeholder, textarea::placeholder { color: #8696A1; }
+  select.fc { width: 100%; min-height: 40px; border: 1px solid #7F919C; border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; background: #fff; color: var(--ink); margin-top: 6px; }
+  label.fl, .lbl { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  label.fl input, label.fl textarea { margin-top: 6px; font-weight: 400; }
+  .hlp { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .ck { display: inline-flex; align-items: center; gap: 8px; margin-right: 16px; font-size: 14px; min-height: 32px; cursor: pointer;
+    input { accent-color: var(--p); width: 18px; height: 18px; margin: 0; } }
+  .gr { display: grid; gap: 12px; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+  .r2 { grid-template-columns: 1fr 1fr; }
+  .r3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .r4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @container (max-width: 1060px) { .inf-mod .r4 { grid-template-columns: 1fr 1fr; } }
+  @container (max-width: 760px) { .inf-mod { .g2, .r3, .r2, .r4 { grid-template-columns: 1fr; } } }
+}

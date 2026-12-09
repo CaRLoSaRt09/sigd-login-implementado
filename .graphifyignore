@@ -1,0 +1,15 @@
+# Generado: lo produce `npm run build:sigd` a partir de modulos/administracion/src
+frontend/public/modulos/
+# Archivos de bloqueo de dependencias
+**/package-lock.json
+# Capturas de referencia de las pruebas visuales
+modulos/administracion/tests/capturas-base/
+# Prototipo v17 separado: solo referencia, no es código vivo
+prototipo-referencia/
+# Sistema en Node.js (convive mientras se migra; no es parte del esqueleto)
+/src/
+/public/
+/test/
+/package.json
+# Documentación: el grafo es solo de código (graphify >= 0.9 también indexa .md)
+*.md

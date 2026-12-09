@@ -1,0 +1,33 @@
+// Pestañas dentro de la sección, estilo navegador (INFCSS v3: .stw, .stabs, .stab, .sca, .tpn).
+:host { display: block; }
+.stw { position: relative; margin-top: 4px; }
+.stabs { display: flex; gap: 2px; align-items: flex-end; overflow-x: auto; overflow-y: hidden; padding: 6px 6px 0; background: var(--panel);
+  border: 1px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; } }
+.stab { flex: none; position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; max-width: 320px; padding: 0 14px;
+  border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; background: transparent; color: var(--muted);
+  font: 600 13.5px/1.2 Inter, sans-serif; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s;
+  .t { overflow: hidden; text-overflow: ellipsis; }
+  em { font-style: normal; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #fff; color: var(--p); font-size: 11.5px;
+    line-height: 20px; text-align: center; border: 1px solid var(--line); }
+  &:hover { background: rgba(255, 255, 255, .6); color: var(--p); }
+  & + &:not([aria-selected=true])::before { content: ''; position: absolute; left: -2px; top: 11px; bottom: 11px; width: 1px; background: rgba(98, 115, 126, .25); }
+  &[aria-selected=true] + &::before { display: none; }
+  &[aria-selected=true] { background: #fff; color: var(--p); border-color: var(--line); box-shadow: inset 0 3px 0 var(--p); margin-bottom: -1px; min-height: 41px;
+    em { background: var(--p); color: #fff; border-color: var(--p); } }
+  &:focus-visible { outline: 3px solid rgba(40, 92, 118, .35); outline-offset: -3px; }
+}
+.sca { position: absolute; top: 1px; bottom: 0; width: 44px; border: 0; display: none; align-items: center; color: var(--p); cursor: pointer; z-index: 2; padding: 0;
+  .cc { width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 3px rgba(34, 49, 59, .12); display: grid; place-items: center; }
+  .ti { font-size: 16px; }
+  &.l { left: 1px; justify-content: flex-start; padding-left: 6px; border-radius: 12px 0 0 0; background: linear-gradient(90deg, var(--panel) 55%, transparent); }
+  &.r { right: 1px; justify-content: flex-end; padding-right: 6px; border-radius: 0 12px 0 0; background: linear-gradient(270deg, var(--panel) 55%, transparent); }
+}
+.stw.ovl .sca.l, .stw.ovr .sca.r { display: flex; }
+.tpn { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px;
+  > span { font-size: 13px; color: var(--muted); margin-right: auto; }
+  .nxt { flex-direction: row-reverse; } }
+@container (max-width: 520px) {
+  .stab { max-width: 180px; padding: 0 12px; }
+  .tpn > span { width: 100%; }
+}

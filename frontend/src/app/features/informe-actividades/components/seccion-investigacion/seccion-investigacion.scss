@@ -1,0 +1,14 @@
+// Sección B (INFCSS v3): listas de proyectos y artículos, vigencia y archivo de evidencia.
+:host { display: block; }
+.sep { margin-top: 10px; }
+.sub { margin-top: 6px; }
+.rowa { margin-top: 8px; text-align: right; }
+.dr { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-weight: 400;
+  input { margin-top: 0 !important; } }
+.arts { list-style: none; padding: 0; margin: 10px 0 0;
+  li { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 6px 6px 12px; margin-top: 6px; } }
+.evrow { display: flex; gap: 12px; align-items: end; margin-top: 10px; flex-wrap: wrap; }
+.evcol { flex: 1; min-width: 220px; }
+.fb { display: flex; align-items: center; gap: 10px; border: 1px solid #7F919C; border-radius: 8px; padding: 4px; background: #fff; flex-wrap: wrap;
+  span { color: var(--muted); font-size: 13px; word-break: break-all; } }

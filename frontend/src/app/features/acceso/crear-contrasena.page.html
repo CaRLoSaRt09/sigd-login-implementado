@@ -1,0 +1,65 @@
+<sigd-marco-acceso>
+  @if (activada()) {
+    <div class="exito">
+      <span class="exito-icono" aria-hidden="true"><i class="ti ti-circle-check"></i></span>
+      <h1 class="pt una-linea">Tu cuenta está activa</h1>
+      <p class="desc">Ya puedes iniciar sesión con tu correo institucional y la contraseña que creaste.</p>
+      <div class="notice info cuenta-activa" role="status"><i class="ti ti-mail" aria-hidden="true"></i><div>@if (correo()) {<b>{{ correo() }}</b>}<span>El código quedó usado y ya no sirve.</span></div></div>
+      <button class="btn primary lg-btn" type="button" (click)="iniciarSesion()">Iniciar sesión <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  } @else {
+    <div class="encabezado-paso">
+      <span class="paso">Paso 2 de 2</span>
+      <h1 class="pt una-linea">Crea tu contraseña</h1>
+    </div>
+    @if (conErrores() && !bloqueado()) {
+      <div class="notice" role="alert"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><strong>No pudimos activar la cuenta.</strong> Corrige los campos marcados.</div></div>
+    } @else if (aviso()) {
+      <div class="notice ok" role="status"><i class="ti ti-mail-check" aria-hidden="true"></i><div>{{ aviso() }}</div></div>
+    } @else {
+      <div class="notice info"><i class="ti ti-info-circle" aria-hidden="true"></i><div>Si el correo está preregistrado, te enviamos un código.</div></div>
+    }
+    @if (desafio()?.codigo_demo; as demo) {
+      <p class="demo-nota"><i class="ti ti-flask" aria-hidden="true"></i><span>Modo demostración: el código es <b>{{ demo }}</b></span></p>
+    }
+    @if (bloqueado()) {
+      <div class="notice" role="alert"><i class="ti ti-lock-exclamation" aria-hidden="true"></i><div><strong>{{ error() ?? 'Agotaste los intentos para este código.' }}</strong> Por seguridad, este código ya no se puede usar; vuelve a pedir uno.</div></div>
+      <button class="btn primary lg-btn" type="button" (click)="volver()"><i class="ti ti-refresh" aria-hidden="true"></i> Pedir un código nuevo</button>
+    } @else {
+      <form id="lf" novalidate [formGroup]="form" (ngSubmit)="activar()">
+        <sigd-campo-codigo [control]="form.controls.codigo" [error]="errorCodigo()" etiqueta="Código de 6 dígitos" [ayuda]="null" icono="ti-password" />
+        <div class="fld">
+          <label class="fl" for="pw">Contraseña nueva</label>
+          <div class="fw pw"><i class="ti ti-lock" aria-hidden="true"></i><input class="fc" id="pw" formControlName="password" [type]="verClave() ? 'text' : 'password'" autocomplete="new-password" [class.bad]="!!errorClave()" [attr.aria-invalid]="!!errorClave()" aria-describedby="pw-error reglas-pw" /><button type="button" (click)="verClave.set(!verClave())" [attr.aria-pressed]="verClave()" [attr.aria-label]="verClave() ? 'Ocultar contraseña' : 'Mostrar contraseña'" [title]="verClave() ? 'Ocultar contraseña' : 'Mostrar contraseña'"><i class="ti" [class.ti-eye]="!verClave()" [class.ti-eye-off]="verClave()" aria-hidden="true"></i></button></div>
+          <div id="pw-error" class="fe" aria-live="assertive">
+            @if (errorClave()) { <span><i class="ti ti-alert-triangle" aria-hidden="true"></i> {{ errorClave() }}</span> }
+            @for (m of motivosServidor(); track m) { <span><i class="ti ti-alert-circle" aria-hidden="true"></i> {{ m }}</span> }
+          </div>
+          <sigd-reglas-contrasena id="reglas-pw" [password]="password()" [revisar]="intentado()" />
+        </div>
+        <div class="fld">
+          <label class="fl" for="confirmacion">Confirmar contraseña</label>
+          <div class="fw pw"><i class="ti ti-lock" aria-hidden="true"></i><input class="fc" id="confirmacion" formControlName="confirmacion" [type]="verConfirmacion() ? 'text' : 'password'" autocomplete="new-password" [class.bad]="!!errorConfirmacion()" [attr.aria-invalid]="!!errorConfirmacion()" aria-describedby="confirmacion-error" /><button type="button" (click)="verConfirmacion.set(!verConfirmacion())" [attr.aria-pressed]="verConfirmacion()" [attr.aria-label]="verConfirmacion() ? 'Ocultar confirmación' : 'Mostrar confirmación'" [title]="verConfirmacion() ? 'Ocultar contraseña' : 'Mostrar contraseña'"><i class="ti" [class.ti-eye]="!verConfirmacion()" [class.ti-eye-off]="verConfirmacion()" aria-hidden="true"></i></button></div>
+          <span id="confirmacion-error" class="fe" aria-live="assertive">@if (errorConfirmacion()) {<i class="ti ti-alert-triangle" aria-hidden="true"></i> {{ errorConfirmacion() }}}</span>
+        </div>
+        @if (error() && !conErrores()) {
+          <div class="notice" role="alert"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><strong>{{ error() }}</strong></div></div>
+        }
+        <button class="btn primary lg-btn" type="submit" [disabled]="enviando()">
+          @if (enviando()) { Activando… } @else { Activar mi cuenta <i class="ti ti-arrow-right" aria-hidden="true"></i> }
+        </button>
+      </form>
+      <div class="pie-paso">
+        <button type="button" class="enlace-volver" (click)="volver()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Volver</button>
+        @if (!vencido()) {
+          <span class="reenvio-espera">El código vence en <b>{{ venceTexto() }}</b></span>
+        } @else if (puedeReenviar() && esperaReenvio() <= 0) {
+          <span class="reenvio-espera" role="status">El código venció.</span>
+          <button type="button" class="enlace" [disabled]="reenviando()" (click)="reenviar()">{{ reenviando() ? 'Enviando…' : 'Reenviar código' }}</button>
+        } @else {
+          <span class="reenvio-espera" role="status">El código venció. Vuelve para pedir uno nuevo.</span>
+        }
+      </div>
+    }
+  }
+</sigd-marco-acceso>

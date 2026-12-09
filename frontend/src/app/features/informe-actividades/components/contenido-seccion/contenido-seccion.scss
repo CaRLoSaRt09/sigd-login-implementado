@@ -1,0 +1,17 @@
+// Tablas de solo lectura (INFCSS v3: .pvb, .pvt, .sa).
+:host { display: block; }
+.pvb h5 { margin: 8px 0 6px; color: var(--ph); font-size: 13px; }
+.pvt { font-size: 13px; margin-bottom: 6px;
+  th { font-size: 11px; padding: 8px; background: var(--panel); }
+  td { padding: 7px 8px; }
+  tbody tr:nth-child(even) td { background: #F7FAFB; }
+  tr.bad td { background: var(--err-bg) !important; }
+  tr.bad td:last-child { color: var(--err); font-weight: 700; }
+  tr.nt2 td { font-style: italic; color: var(--muted); font-size: 12px; border-left: 3px solid var(--p); background: #fff !important; }
+  tr.nt2.bad td { color: var(--err); border-left-color: var(--err); font-weight: 400; }
+}
+.sa { background: #F7FAFB; border-radius: 8px; padding: 8px 12px; color: var(--muted); font-style: italic; font-size: 14px; margin: 0;
+  &.pend { background: var(--warn-bg); color: var(--warn); } }
+@media print {
+  .pvt th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

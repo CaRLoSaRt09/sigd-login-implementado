@@ -1,0 +1,21 @@
+@switch (campo().tipo) {
+  @case ('select') {
+    <label class="fl">{{ campo().etiqueta }}
+      <select class="fc" (change)="escrito($event)">
+        <option value="">Selecciona…</option>
+        @for (o of campo().opciones; track o.id) { <option [value]="o.valor" [selected]="o.valor === valor()">{{ o.etiqueta }}</option> }
+      </select>
+    </label>
+  }
+  @case ('boolean') {
+    <label class="ck"><input type="checkbox" [checked]="valor() === true" (change)="marcado($event)" />{{ campo().etiqueta }}</label>
+  }
+  @case ('textarea') {
+    <label class="fl">{{ campo().etiqueta }}<textarea rows="2" [value]="texto()" (input)="escrito($event)"></textarea></label>
+  }
+  @default {
+    <label class="fl">{{ campo().etiqueta }}
+      <input [type]="tipoInput()" [attr.min]="tipoInput() === 'number' ? 0 : null" [value]="texto()" (input)="escrito($event)" />
+    </label>
+  }
+}

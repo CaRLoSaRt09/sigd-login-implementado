@@ -1,0 +1,64 @@
+@let d = datos();
+<details class="box dg">
+  <summary>
+    <i class="ti ti-user" aria-hidden="true"></i><b>Datos generales</b>
+    <span>{{ d.nombre }} · Nómina {{ d.numero_empleado }} · {{ d.carrera }}</span><em>Ver detalle</em>
+  </summary>
+  <div class="g3">
+    <p><small>Docente</small>{{ d.nombre }}</p>
+    <p><small>Categoría</small>{{ d.categoria }}</p>
+    <p><small>Carrera de adscripción</small>{{ d.carrera }}</p>
+    <p><small># de nómina</small>{{ d.numero_empleado }}</p>
+    <p><small>Campus</small>{{ d.campus }}</p>
+    <p><small>Semestre</small>{{ periodo().clave }}</p>
+  </div>
+  <p class="hlp"><i class="ti ti-info-circle" aria-hidden="true"></i> Datos del módulo de Administración (solo lectura).</p>
+</details>
+
+<sigd-inf-pestanas seccion="A" [apartados]="apartados()" [activa]="activa()" (elegir)="pestanaCambio.emit($event)">
+  @if (activa() === 0) {
+    <div class="box">
+      <h4>Cursos impartidos y reprobación</h4>
+      <p class="hlp intro">Reprobados y porcentaje se calculan solos. Desde {{ umbral() }}% se pide justificación.</p>
+      @for (c of docencia().cursos; track $index; let i = $index) {
+        <div class="crs">
+          <div class="crg">
+            <label class="fl cn">Materia<input [value]="c.materia" (input)="escribir(i, 'materia', $event)" /></label>
+            <label class="fl">Grupo<input [value]="c.grupo" (input)="escribir(i, 'grupo', $event)" /></label>
+            <label class="fl">Alumnos que cursan<input type="number" min="0" step="1" [value]="c.inscritos ?? ''" (input)="escribir(i, 'inscritos', $event)" /></label>
+            <label class="fl">Alumnos aprobados<input type="number" min="0" step="1" [value]="c.aprobados ?? ''" (input)="escribir(i, 'aprobados', $event)" /></label>
+            <div class="calc"><small>Reprobados</small><b>{{ reprobados(c) ?? '—' }}</b></div>
+            <div class="calc"><small>% reprobación</small>
+              <b class="pctb" [class.ok]="pct(c) != null && !requiere(c)" [class.bad]="requiere(c)">{{ pctTexto(c) }}</b>
+            </div>
+            <button type="button" class="btn sm danger del" (click)="quitar(i)"><i class="ti ti-trash" aria-hidden="true"></i>Quitar</button>
+          </div>
+          @if (error(c); as e) { <p class="err" role="alert">{{ e }}</p> }
+          @if (pct(c) != null) {
+            @if (requiere(c)) {
+              <div class="jbx">
+                <div class="jh"><i class="ti ti-alert-triangle" aria-hidden="true"></i><b>Justificación obligatoria</b>
+                  <span>La reprobación es de {{ pctTexto(c) }} (≥ {{ umbral() }}%).</span></div>
+                <textarea rows="2" aria-label="Justificación de la reprobación" [value]="c.justificacion" (input)="escribir(i, 'justificacion', $event)"
+                          [placeholder]="'Describe el motivo de la reprobación (mínimo ' + minimo + ' caracteres)...'"></textarea>
+              </div>
+            } @else {
+              <div class="jok"><i class="ti ti-circle-check" aria-hidden="true"></i>No requiere justificación (reprobación menor a {{ umbral() }}%).</div>
+            }
+          }
+        </div>
+      } @empty {
+        <p class="mut">Agrega los cursos que impartiste en el periodo.</p>
+      }
+      <button type="button" class="btn tonal sm" (click)="agregar()"><i class="ti ti-plus" aria-hidden="true"></i>Agregar curso</button>
+    </div>
+  } @else {
+    <div class="box">
+      <h4>Sinodal de examen extraordinario</h4>
+      @for (o of opcionesSinodal; track o[0]) {
+        <label class="ck"><input type="checkbox" [checked]="docencia().sinodal.includes(o[0])" (change)="sinodal(o[0], $event)" />{{ o[1] }}</label>
+      }
+      <label class="fl esp">Especificar<input [value]="docencia().sinodal_especificar" placeholder="Materia, grupo y fecha (opcional)" (input)="especificar($event)" /></label>
+    </div>
+  }
+</sigd-inf-pestanas>

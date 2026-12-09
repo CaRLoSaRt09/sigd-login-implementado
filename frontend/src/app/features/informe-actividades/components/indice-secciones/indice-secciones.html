@@ -1,0 +1,12 @@
+<nav aria-label="Secciones del informe">
+  <h3>Secciones</h3>
+  @for (it of items(); track it.clave) {
+    <button type="button" class="xi" [class.on]="it.clave === actual()" [class.w]="it.falta" [attr.aria-current]="it.clave === actual() ? 'step' : null"
+            (click)="elegir.emit(it.clave)">
+      <i class="ti ti-{{ it.icono }} {{ it.clase }}" aria-hidden="true"></i>
+      <span class="t"><b>{{ it.nombre }}</b><small>{{ it.etiqueta }}</small></span>
+      @if (it.observaciones) { <em [attr.aria-label]="it.observaciones + ' observaciones'">{{ it.observaciones }}</em> }
+      <i class="ti ti-chevron-right ch" aria-hidden="true"></i>
+    </button>
+  }
+</nav>

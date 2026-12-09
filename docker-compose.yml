@@ -1,0 +1,56 @@
+# Entorno de desarrollo completo:  docker compose up --build
+#   Frontend  http://localhost:4200
+#   API       http://localhost:8000/api/salud/
+#   Admin     http://localhost:8000/django-admin/
+#   Correos   http://localhost:8025  (Mailpit: aquí llegan los códigos de verificación)
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sigd}
+      POSTGRES_USER: ${POSTGRES_USER:-sigd}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sigd}
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-sigd}"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      # Por defecto usa Mailpit; las variables del .env permiten configurar SMTP real.
+      EMAIL_BACKEND: django.core.mail.backends.smtp.EmailBackend
+      EMAIL_HOST: ${EMAIL_HOST:-mailpit}
+      EMAIL_PORT: ${EMAIL_PORT:-1025}
+      EMAIL_USE_TLS: ${EMAIL_USE_TLS:-0}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    volumes: ["./backend:/app"]
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      mailpit: { condition: service_started }
+
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "8025:8025"   # bandeja web
+      - "1025:1025"   # SMTP
+
+  frontend:
+    build: { context: ./frontend, target: dev }
+    environment:
+      API_URL: http://backend:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules   # conserva los node_modules del contenedor
+    ports: ["4200:4200"]
+    depends_on: [backend]
+
+volumes:
+  pgdata:

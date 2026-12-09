@@ -1,0 +1,30 @@
+@if (varias()) {
+  <div class="stw" [class.ovl]="hayIzquierda()" [class.ovr]="hayDerecha()">
+    <div class="stabs" role="tablist" #lista [attr.aria-label]="'Apartados de la sección ' + seccion()" (scroll)="medir()" (keydown)="teclas($event)">
+      @for (a of apartados(); track $index) {
+        <button type="button" role="tab" class="stab" [id]="'st-' + seccion() + '-' + $index" [attr.aria-selected]="$index === activa()"
+                [attr.aria-controls]="'tp-' + seccion()" [tabIndex]="$index === activa() ? 0 : -1" [title]="a.texto" (click)="elegir.emit($index)">
+          <span class="t">{{ a.texto }}</span>
+          @if (a.cuenta !== '') { <em>{{ a.cuenta }}</em> }
+        </button>
+      }
+    </div>
+    <button type="button" class="sca l" tabindex="-1" aria-label="Ver apartados anteriores" (click)="desplazar(-1)"><span class="cc"><i class="ti ti-chevron-left" aria-hidden="true"></i></span></button>
+    <button type="button" class="sca r" tabindex="-1" aria-label="Ver más apartados" (click)="desplazar(1)"><span class="cc"><i class="ti ti-chevron-right" aria-hidden="true"></i></span></button>
+  </div>
+}
+<div class="tp" [class.tpanel]="varias()" [attr.role]="varias() ? 'tabpanel' : null" [id]="'tp-' + seccion()"
+     [attr.aria-labelledby]="varias() ? 'st-' + seccion() + '-' + activa() : null">
+  <ng-content />
+</div>
+@if (varias()) {
+  <div class="tpn">
+    <span>Apartado {{ activa() + 1 }} de {{ apartados().length }}</span>
+    @if (activa() > 0) {
+      <button type="button" class="btn text sm" (click)="elegir.emit(activa() - 1)"><i class="ti ti-chevron-left" aria-hidden="true"></i>Anterior apartado</button>
+    }
+    @if (siguiente(); as s) {
+      <button type="button" class="btn tonal sm nxt" (click)="elegir.emit(activa() + 1)"><i class="ti ti-chevron-right" aria-hidden="true"></i>Siguiente: {{ s.texto }}</button>
+    }
+  </div>
+}

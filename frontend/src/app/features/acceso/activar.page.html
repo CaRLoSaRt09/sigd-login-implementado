@@ -1,0 +1,22 @@
+<sigd-marco-acceso>
+  <div class="encabezado-paso">
+    <span class="paso">Paso 1 de 2</span>
+    <h1 class="pt una-linea">Activa tu cuenta</h1>
+  </div>
+  <p class="desc">Escribe tu correo institucional y te enviaremos un código.</p>
+  <form id="lf" novalidate [formGroup]="form" (ngSubmit)="enviar()">
+    <div class="fld">
+      <label class="fl" for="correo">Correo institucional</label>
+      <div class="fw"><i class="ti ti-mail" aria-hidden="true"></i><input class="fc" id="correo" type="email" formControlName="correo" [class.bad]="!!errorCorreo()" [attr.aria-invalid]="!!errorCorreo()" [attr.aria-describedby]="errorCorreo() ? 'correo-error' : null" autocomplete="email" spellcheck="false" autocapitalize="off" placeholder="nombre@unistmo.edu.mx" /></div>
+      @if (errorCorreo()) { <span class="fe" id="correo-error"><i class="ti ti-alert-circle" aria-hidden="true"></i> {{ errorCorreo() }}</span> }
+    </div>
+    @if (error()) {
+      <div class="notice" role="alert"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><strong>{{ error() }}</strong></div></div>
+    }
+    <button class="btn primary lg-btn" type="submit" [disabled]="enviando()">
+      @if (enviando()) { Enviando… } @else { Enviar código <i class="ti ti-arrow-right" aria-hidden="true"></i> }
+    </button>
+  </form>
+  <div class="notice info"><i class="ti ti-info-circle" aria-hidden="true"></i><div>Solo puede activarse una cuenta que el administrador ya haya registrado.</div></div>
+  <a class="enlace-volver" routerLink="/acceso"><i class="ti ti-arrow-left" aria-hidden="true"></i> Volver a iniciar sesión</a>
+</sigd-marco-acceso>

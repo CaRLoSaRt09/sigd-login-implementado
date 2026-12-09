@@ -1,0 +1,10 @@
+# Saltos de línea LF en todo el módulo, también en Windows (aunque Git tenga core.autocrlf=true).
+# Motivo: `npm run build:sigd` incrusta los CSS y HTML tal cual (`?raw`); con CRLF el administracion.js compilado
+# saldría distinto del que genera el CI en Linux y fallaría «El archivo integrado en el frontend está al día».
+* text=auto eol=lf
+*.bat text eol=crlf
+
+tests/capturas-base/**/*.json text eol=lf
+*.png binary
+*.woff2 binary
+tests/capturas-base/**/*.csv -text

@@ -1,0 +1,24 @@
+{% extends "identidad/correo_base.html" %}
+{% block preencabezado %}Ya tienes cuenta en el SIGD. Actívala y crea tu contraseña.{% endblock %}
+{% block etiqueta %}Cuenta nueva{% endblock %}
+{% block contenido %}
+                <p style="margin:0 0 20px;font-size:16px;line-height:24px;color:#52636E;">
+                  Hola{% if nombre %}, {{ nombre }}{% endif %}. Administración creó tu cuenta en el SIGD. Actívala para entrar.
+                </p>
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                  <tr><td style="border-radius:20px;background-color:#285C76;">
+                    <a href="{{ url }}" style="display:inline-block;padding:11px 24px;font-size:15px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:20px;">Activar mi cuenta</a>
+                  </td></tr>
+                </table>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:20px;background-color:#F1F6F8;border-radius:16px;">
+                  <tr><td style="padding:14px 16px 6px;">
+                    {% for paso in pasos %}
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:8px;"><tr>
+                      <td width="24" valign="top" style="width:24px;"><div style="width:22px;height:22px;border-radius:11px;background-color:#D6E6F0;color:#183E56;font-size:12px;line-height:22px;font-weight:600;text-align:center;">{{ forloop.counter }}</div></td>
+                      <td style="padding-left:10px;font-size:14px;line-height:22px;color:#22313B;">{{ paso }}</td>
+                    </tr></table>
+                    {% endfor %}
+                  </td></tr>
+                </table>
+{% endblock %}
+{% block nota %}Si no esperabas este correo, ignóralo: sin acceso a tu correo nadie puede activar la cuenta.{% endblock %}

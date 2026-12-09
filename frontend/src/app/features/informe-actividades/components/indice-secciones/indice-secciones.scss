@@ -1,0 +1,24 @@
+// Índice de secciones (INFCSS v3: .xi).
+:host { display: block; }
+h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px 4px; }
+.xi { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: transparent; border-radius: 10px;
+  padding: 10px 12px; margin-bottom: 2px; cursor: pointer; min-height: 48px; font: inherit; color: inherit;
+  &:hover { background: rgba(40, 92, 118, .08); }
+  &.on { background: var(--ps); color: var(--pon); }
+  &:focus-visible { outline: 3px solid rgba(40, 92, 118, .35); outline-offset: 2px; }
+  b { display: block; font-size: 13px; font-weight: 600; }
+  small { color: var(--muted); font-size: 12px; display: block; line-height: 1.2; }
+  .t { flex: 1; min-width: 0; }
+  .ti { font-size: 20px; }
+  .c1 { color: var(--ok); }
+  .c2 { color: var(--warn); }
+  .c3 { color: #9AA8B1; }
+  .ch { font-size: 16px; color: var(--muted); }
+  &.w .t b { color: var(--warn); }
+  em { font-style: normal; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: var(--warn); color: #fff; font-size: 12px; display: inline-grid; place-items: center; }
+}
+@container (max-width: 1060px) {
+  nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2px 8px; }
+  h3 { grid-column: 1 / -1; }
+  .ch { display: none; }
+}

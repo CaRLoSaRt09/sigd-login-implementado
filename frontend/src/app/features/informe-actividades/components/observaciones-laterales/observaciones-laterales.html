@@ -1,0 +1,20 @@
+<span class="ic"><i class="ti ti-message-exclamation" aria-hidden="true"></i></span>
+<h3>Observaciones de Jefatura @if (observaciones().length) { <em>{{ observaciones().length }}</em> }</h3>
+@if (observaciones().length) {
+  <ul class="obl2">
+    @for (o of observaciones(); track o.id) {
+      <li [class.cur]="o.clave_seccion === actual()">
+        @if (o.clave_seccion; as k) {
+          <button type="button" class="otag" [title]="'Ir a ' + nombre(k)" (click)="ir.emit(k)">{{ nombre(k) }}</button>
+        } @else {
+          <span class="otag">{{ nombre(null) }}</span>
+        }
+        <span>{{ o.texto }}</span>
+      </li>
+    }
+  </ul>
+  <button type="button" class="btn primary" [disabled]="bloqueado()" (click)="atender.emit()"><i class="ti ti-circle-check" aria-hidden="true"></i>Marcar como atendidas</button>
+} @else {
+  <p class="mut">Sin observaciones.</p>
+  <p class="hlp">Cuando Jefatura devuelva tu informe, aquí verás qué corregir en cada sección.</p>
+}

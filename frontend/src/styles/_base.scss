@@ -1,0 +1,17 @@
+// Tipografía del prototipo: Inter variable (100–900), servida desde public/fonts.
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-variable.woff2') format('woff2');
+}
+
+// Medidas extra que usa el marco en Angular (los colores están en marco.css :root).
+:root {
+  --nav-w: 272px;
+  --nav-w-col: 88px;
+}
+
+// Iconos: mismas medidas que los iconos SVG del prototipo (1em, 18px, alineados a -.2em).
+.ti { display: inline-block; width: 1em; height: 1em; font-size: 18px; line-height: 1; flex: none; vertical-align: -0.2em; font-style: normal; }

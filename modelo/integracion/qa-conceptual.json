@@ -1,0 +1,22 @@
+{
+  "tables": 58,
+  "foreignKeys": 90,
+  "diagrams": [
+    {
+      "id": "01_identidad",
+      "title": "Identidad, adscripción y autoridad",
+      "entities": 9,
+      "relationships": 10,
+      "overlappingNodes": 0,
+      "bounds": "0,0,885.35,582.6"
+    },
+    {
+      "id": "02_documentos",
+      "title": "Plan, informe y trazabilidad",
+      "entities": 12,
+      "relationships": 17,
+      "overlappingNodes": 0,
+      "bounds": "0,0,1512,814.6"
+    }
+  ]
+}

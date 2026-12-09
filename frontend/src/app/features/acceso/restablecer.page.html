@@ -1,0 +1,42 @@
+<sigd-marco-acceso>
+  <h1 class="pt">Crea una<br />contraseña nueva.</h1>
+  <p class="desc">Si el correo está registrado, te enviamos un código de 6 dígitos a <b class="correo">{{ desafio()?.correo_enmascarado }}</b>. Escríbelo junto con tu contraseña nueva.</p>
+  @if (desafio()?.codigo_demo; as demo) {
+    <p class="demo-nota"><i class="ti ti-flask" aria-hidden="true"></i><span>Modo demostración: el código es <b>{{ demo }}</b></span></p>
+  }
+  @if (aviso()) {
+    <div class="notice ok" role="status"><i class="ti ti-mail-check" aria-hidden="true"></i><div>{{ aviso() }}</div></div>
+  }
+  @if (bloqueado()) {
+    <div class="notice" role="alert"><i class="ti ti-lock-exclamation" aria-hidden="true"></i><div><strong>{{ error() ?? 'Agotaste los intentos para este código.' }}</strong> Por seguridad, este código ya no se puede usar; solicita uno nuevo.</div></div>
+    <button class="btn primary lg-btn" type="button" (click)="volverARecuperar()"><i class="ti ti-refresh" aria-hidden="true"></i> Solicitar un código nuevo</button>
+  } @else {
+    <form id="lf" novalidate [formGroup]="form" (ngSubmit)="restablecer()">
+      <sigd-campo-codigo [control]="form.controls.codigo" [error]="errorCodigo()" />
+      <sigd-estado-desafio (reenviado)="alReenviar()" (fallo)="alFallar($event)" />
+      <div class="fld">
+        <label class="fl" for="nueva">Contraseña nueva</label>
+        <div class="fw pw"><i class="ti ti-lock" aria-hidden="true"></i><input class="fc" id="nueva" formControlName="nueva" [type]="verNueva() ? 'text' : 'password'" autocomplete="new-password" [class.bad]="erroresNueva().length > 0" [attr.aria-invalid]="erroresNueva().length > 0" aria-describedby="nueva-ayuda nueva-error" /><button type="button" (click)="verNueva.set(!verNueva())" [attr.aria-pressed]="verNueva()" [attr.aria-label]="verNueva() ? 'Ocultar contraseña nueva' : 'Mostrar contraseña nueva'" [title]="verNueva() ? 'Ocultar contraseña' : 'Mostrar contraseña'"><i class="ti" [class.ti-eye]="!verNueva()" [class.ti-eye-off]="verNueva()" aria-hidden="true"></i></button></div>
+        <div id="nueva-error" class="fe" aria-live="assertive">
+          @for (m of erroresNueva(); track m) { <span><i class="ti ti-alert-circle" aria-hidden="true"></i> {{ m }}</span> }
+        </div>
+        <sigd-reglas-contrasena id="nueva-ayuda" [password]="nueva()" [revisar]="intentado()" />
+      </div>
+      <div class="fld">
+        <label class="fl" for="confirmacion">Confirma la contraseña nueva</label>
+        <div class="fw pw"><i class="ti ti-lock-check" aria-hidden="true"></i><input class="fc" id="confirmacion" formControlName="confirmacion" [type]="verConfirmacion() ? 'text' : 'password'" autocomplete="new-password" [class.bad]="!!errorConfirmacion()" [attr.aria-invalid]="!!errorConfirmacion()" aria-describedby="confirmacion-error" /><button type="button" (click)="verConfirmacion.set(!verConfirmacion())" [attr.aria-pressed]="verConfirmacion()" [attr.aria-label]="verConfirmacion() ? 'Ocultar confirmación' : 'Mostrar confirmación'" [title]="verConfirmacion() ? 'Ocultar contraseña' : 'Mostrar contraseña'"><i class="ti" [class.ti-eye]="!verConfirmacion()" [class.ti-eye-off]="verConfirmacion()" aria-hidden="true"></i></button></div>
+        <span id="confirmacion-error" class="fe" aria-live="assertive">@if (errorConfirmacion()) {<i class="ti ti-alert-circle" aria-hidden="true"></i> {{ errorConfirmacion() }}}</span>
+      </div>
+      @if (error()) {
+        <div class="notice" role="alert"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><strong>{{ error() }}</strong></div></div>
+      }
+      @if (vencido() && !error()) {
+        <div class="notice" role="alert"><i class="ti ti-clock-x" aria-hidden="true"></i><div><strong>El código venció.</strong> Pide uno nuevo con «Reenviar código» o vuelve a empezar.</div></div>
+      }
+      <button class="btn primary lg-btn" type="submit" [disabled]="enviando() || vencido()">
+        @if (enviando()) { Guardando… } @else { Guardar contraseña <i class="ti ti-arrow-right" aria-hidden="true"></i> }
+      </button>
+    </form>
+    <button type="button" class="btn volver" (click)="volver()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Volver a iniciar sesión</button>
+  }
+</sigd-marco-acceso>

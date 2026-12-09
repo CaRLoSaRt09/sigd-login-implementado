@@ -1,0 +1,53 @@
+<div class="pbar">
+  <button type="button" class="btn" (click)="volver()"><i class="ti ti-arrow-left" aria-hidden="true"></i>Volver</button>
+  <span class="esp"></span>
+  <button type="button" class="btn" (click)="imprimir()"><i class="ti ti-printer" aria-hidden="true"></i>Imprimir</button>
+  <button type="button" class="btn primary" (click)="descargarPdf()"><i class="ti ti-download" aria-hidden="true"></i>Descargar PDF</button>
+</div>
+
+@if (documento(); as d) {
+  @let g = d.datos_generales;
+  <article class="pv" aria-label="Vista previa del informe">
+    <div class="pvh">
+      <img src="assets/escudo-unistmo.png" alt="Escudo de la Universidad del Istmo" />
+      <div><b>INFORME INDIVIDUAL DE ACTIVIDADES</b><span>Universidad del Istmo · Campus {{ g.campus }} · Semestre {{ d.periodo.clave }}</span></div>
+      <em>{{ estado() }}</em>
+    </div>
+    <div class="pvd">
+      <p><small>Docente</small>{{ g.nombre }}</p>
+      <p><small>Categoría</small>{{ g.categoria || '—' }}</p>
+      <p><small>Carrera de adscripción</small>{{ g.carrera || '—' }}</p>
+      <p><small># de nómina</small>{{ g.numero_empleado }}</p>
+      <p><small>Fecha de elaboración</small>{{ hoy }}</p>
+      <p><small>Estado</small>{{ estado() }}</p>
+    </div>
+    @for (s of secciones(); track s.clave) {
+      <section class="pvs">
+        <h3><span>{{ s.clave }}</span>{{ s.titulo }}</h3>
+        <sigd-inf-contenido-seccion [contenido]="s.contenido" />
+      </section>
+    }
+    @if (evidencias().length) {
+      <section class="pvs">
+        <h3><span><i class="ti ti-upload" aria-hidden="true"></i></span>EVIDENCIAS ANEXAS</h3>
+        <div class="tw">
+          <table class="pvt">
+            <thead><tr><th>Sección</th><th>Actividad</th><th>Archivo</th></tr></thead>
+            <tbody>
+              @for (e of evidencias(); track $index) { <tr><td>{{ e[0] }}</td><td>{{ e[1] }}</td><td>{{ e[2] }}</td></tr> }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+    <div class="sig">
+      <div><b>{{ g.nombre }}</b><br /><small>Elaboró · Profesor - Investigador</small></div>
+      <div><b>&nbsp;</b><br /><small>Revisó · Jefe de Carrera de {{ g.carrera }}</small></div>
+    </div>
+    <p class="pvn">S/A = Sin actividad que reportar.</p>
+  </article>
+} @else if (sinInforme()) {
+  <div class="xc empty"><i class="ti ti-file-description" aria-hidden="true"></i><p>No tienes un informe del periodo activo. Créalo desde «Panel de control».</p></div>
+} @else {
+  <p class="mut">Cargando la vista previa…</p>
+}

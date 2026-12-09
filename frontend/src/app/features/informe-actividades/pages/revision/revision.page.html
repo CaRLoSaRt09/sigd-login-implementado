@@ -1,0 +1,59 @@
+@if (informe(); as inf) {
+  <button type="button" class="crumb" (click)="volver()"><i class="ti ti-arrow-left" aria-hidden="true"></i>Volver a pendientes</button>
+  <div class="hd">
+    <div>
+      <h1>Revisión de informe <sigd-inf-estado-pill [estado]="inf.estado" /></h1>
+      <p>Docente: {{ inf.datos_generales.nombre }} · Periodo {{ inf.periodo.clave }} · Enviado {{ fecha(inf.enviado_en) }}</p>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn" (click)="pendiente(4)"><i class="ti ti-download" aria-hidden="true"></i>Descargar PDF</button>
+      <button type="button" class="btn" (click)="vistaPrevia()"><i class="ti ti-eye" aria-hidden="true"></i>Vista previa</button>
+      <button type="button" class="btn" (click)="pendiente(4)"><i class="ti ti-upload" aria-hidden="true"></i>Ver evidencias</button>
+      <button type="button" class="btn warnb" [disabled]="!enRevision()" (click)="pendiente(3)"><i class="ti ti-alert-circle" aria-hidden="true"></i>Devolver con observaciones</button>
+      <button type="button" class="btn primary" [disabled]="!enRevision()" (click)="pendiente(3)"><i class="ti ti-circle-check" aria-hidden="true"></i>Aprobar informe</button>
+    </div>
+  </div>
+
+  @if (!enRevision()) {
+    <div class="lockb"><i class="ti ti-info-circle" aria-hidden="true"></i>Este informe ya no está en revisión: se muestra solo para consulta.</div>
+  }
+
+  <div class="eg2">
+    <section class="xc" aria-labelledby="inf-rev-titulo">
+      <div class="sh">
+        <span class="ic"><i class="ti ti-{{ seccion().icono }}" aria-hidden="true"></i></span>
+        <div><h2 id="inf-rev-titulo">{{ actual() }}. {{ seccion().nombre }}</h2><small class="mut">Sección {{ posicion() }} de 9</small></div>
+      </div>
+      @if (contenido(); as c) { <sigd-inf-contenido-seccion [contenido]="c" /> }
+    </section>
+    <aside class="lat">
+      <div class="xc idx"><sigd-inf-indice-secciones [informe]="inf" [actual]="actual()" [cuentas]="nuevas" (elegir)="irA($event)" /></div>
+    </aside>
+  </div>
+
+  <div class="pager">
+    @if (pager().anterior; as a) {
+      <button type="button" class="btn" (click)="irA(a.clave)"><i class="ti ti-chevron-left" aria-hidden="true"></i>Anterior: {{ a.texto }}</button>
+    } @else { <span></span> }
+    @if (pager().siguiente; as s) {
+      <button type="button" class="btn nxt" (click)="irA(s.clave)"><i class="ti ti-chevron-right" aria-hidden="true"></i>Siguiente: {{ s.texto }}</button>
+    } @else { <span></span> }
+  </div>
+
+  <div class="xc obx">
+    <h2><i class="ti ti-message-exclamation" aria-hidden="true"></i>Observaciones para el docente</h2>
+    <p class="hlp intro">Cada observación queda ligada a una sección para que el docente sepa exactamente qué corregir.</p>
+    <fieldset class="obf" [disabled]="!enRevision()">
+      <label class="fl">Sección
+        <select class="fc">
+          @for (s of secciones; track s.clave) { <option [value]="s.clave" [selected]="s.clave === actual()">{{ s.texto }}</option> }
+        </select>
+      </label>
+      <label class="fl">Observación<textarea rows="2" placeholder="Escribe la observación..."></textarea></label>
+      <button type="button" class="btn outlined" (click)="pendiente(3)"><i class="ti ti-plus" aria-hidden="true"></i>Agregar</button>
+    </fieldset>
+    <p class="mut vacio">Aún no agregas observaciones.</p>
+  </div>
+} @else {
+  <p class="mut">Cargando el informe…</p>
+}

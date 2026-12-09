@@ -1,0 +1,7 @@
+// Alertas del panel (INFCSS: .al, «aviso compacto, no tarjeta grande»).
+.al { display: flex; gap: 12px; align-items: center;
+  .ic { width: 36px; height: 36px; border-radius: 10px; background: var(--warn-bg); color: var(--warn); display: grid; place-items: center; flex: none; }
+  .al-txt { flex: 1; }
+  h2 { font-size: 16px; margin: 0 0 4px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 2px 0; } }

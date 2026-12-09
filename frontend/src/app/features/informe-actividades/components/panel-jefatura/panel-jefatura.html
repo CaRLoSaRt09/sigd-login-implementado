@@ -1,0 +1,51 @@
+<sigd-encabezado-pagina [titulo]="titulo()" [subtitulo]="subtitulo()" />
+
+@if (panel(); as p) {
+  <div class="tiles">
+    <div class="tile"><span class="ic"><i class="ti ti-clipboard-list" aria-hidden="true"></i></span><div><b>{{ p.pendientes.length }}</b><small>Pendientes de revisión</small></div></div>
+    <div class="tile"><span class="ic"><i class="ti ti-alert-circle" aria-hidden="true"></i></span><div><b>{{ devueltos() }}</b><small>Devueltos</small></div></div>
+    <div class="tile"><span class="ic"><i class="ti ti-circle-check" aria-hidden="true"></i></span><div><b>{{ aprobados() }}</b><small>Aprobados</small></div></div>
+  </div>
+
+  <div class="xc pendientes">
+    <h2><i class="ti ti-clipboard-list" aria-hidden="true"></i>Informes pendientes de revisión ({{ p.pendientes.length }})</h2>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Docente</th><th>Periodo</th><th>Fecha de envío</th><th class="r">Acciones</th></tr></thead>
+        <tbody>
+          @for (r of p.pendientes; track r.id) {
+            <tr>
+              <td><span class="who"><span class="av2">{{ iniciales(r.docente_nombre) }}</span>{{ nombreCorto(r.docente_nombre) }}</span></td>
+              <td>{{ r.periodo_clave }}</td>
+              <td>{{ fecha(r.enviado_en) }}</td>
+              <td class="r"><button type="button" class="btn sm primary" (click)="revisar(r)"><i class="ti ti-eye" aria-hidden="true"></i>Revisar</button></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="4" class="mut">No hay informes pendientes.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="xc revisados">
+    <h2><i class="ti ti-clipboard-check" aria-hidden="true"></i>Informes revisados recientemente</h2>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Docente</th><th>Estado</th><th>Fecha de revisión</th><th class="r">Acciones</th></tr></thead>
+        <tbody>
+          @for (r of p.revisados; track r.id) {
+            <tr>
+              <td><span class="who"><span class="av2">{{ iniciales(r.docente_nombre) }}</span>{{ nombreCorto(r.docente_nombre) }}</span></td>
+              <td><sigd-inf-estado-pill [estado]="r.estado" /></td>
+              <td>{{ fecha(r.revisado_en) }}</td>
+              <td class="r"><button type="button" class="btn sm" (click)="consultar(r)"><i class="ti ti-eye" aria-hidden="true"></i>Consultar</button></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="4" class="mut">Aún no hay informes revisados.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

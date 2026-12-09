@@ -1,0 +1,47 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    # Las pruebas corren contra PostgreSQL, la misma base que usa el sistema (config/settings/test.py).
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_DB: sigd, POSTGRES_USER: sigd, POSTGRES_PASSWORD: sigd }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U sigd" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      POSTGRES_HOST: localhost
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: pip install -r requirements/dev.txt
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py test
+  modulo-administracion:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: modulos/administracion } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: npm ci
+      - run: npm run build:sigd
+      - name: El archivo integrado en el frontend está al día
+        run: git diff --exit-code -- ../../frontend/public/modulos/administracion/
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: npm ci
+      - run: npx ng test --watch=false
+      - run: npx ng build
