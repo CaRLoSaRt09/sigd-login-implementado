@@ -27,8 +27,8 @@ El código de 6 dígitos (5 minutos, 3 intentos) solo se usa para **activar una 
 Requiere Docker Desktop abierto.
 
 ```bash
-git clone https://github.com/Poxym/sigd-sistema.git
-cd sigd-sistema
+git clone https://github.com/CaRLoSaRt09/sigd-login-implementado.git
+cd sigd-login-implementado
 cp .env.example .env          # en PowerShell: copy .env.example .env
 docker compose up --build     # la primera vez tarda varios minutos
 ```
